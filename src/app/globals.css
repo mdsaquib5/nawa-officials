@@ -1,0 +1,107 @@
+:root {
+  /* color */
+  --rose: #A66E76;        /* primary brand (dusty rose) */
+  --rose-deep: #8E5A62;
+  --rose-soft: #E7C7CB;
+  --blush: #FBF1ED;       /* page background */
+  --paper: #FFFAF6;       /* cards */
+  --maroon: #6E2B33;      /* Odisha accent / primary button */
+  --gold: #C2933F;        /* premium badge */
+  --gold-light: #E3C886;
+  --ink: #2E2226;         /* text */
+  --ink-soft: #6B5A5E;
+  --line: #EAD7D2;        /* borders */
+
+  /* spacing scale (8pt-ish) */
+  --s-1: 4px; 
+  --s-2: 8px; 
+  --s-3: 12px; 
+  --s-4: 16px; 
+  --s-5: 24px;
+  --s-6: 32px; 
+  --s-7: 48px; 
+  --s-8: 64px; 
+  --s-9: 96px;
+
+  /* radius / shadow / container */
+  --r-sm: 8px; 
+  --r-md: 14px; 
+  --r-lg: 24px; 
+  --r-pill: 40px;
+  --shadow: 0 16px 34px rgba(110,43,51,0.08);
+  --maxw: 1200px;
+
+  /* Font mapping based on existing fonts configured in font.js */
+  --serif: var(--font-cinzel), 'Cinzel', Georgia, serif;
+  --sans: var(--font-outfit), 'Outfit', system-ui, sans-serif;
+  --cursive: var(--font-sacramento), 'Sacramento', cursive;
+  --khand: var(--font-khand), 'Khand', sans-serif;
+}
+
+body {
+  font-family: var(--sans);
+  background-color: var(--blush);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--maroon);
+}
+
+/* Custom globally accessible utility styles */
+.eyebrow {
+  font-family: var(--khand);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--maroon);
+  font-size: 0.85rem;
+}
+
+.cursive-text {
+  font-family: var(--cursive);
+  color: var(--rose-deep);
+}
+
+/* Toast container styling */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  background-color: var(--maroon);
+  color: white;
+  padding: 12px 24px;
+  border-radius: var(--r-pill);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(100%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
